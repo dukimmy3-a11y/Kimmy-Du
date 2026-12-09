@@ -1,0 +1,227 @@
+/* 01 — PAGE COLOURS & BANNER IMAGES */
+.home-page { --paper: #b9b5a2; --foot: #ded9c6; }
+.ritual-page { --paper: #b9b5a2;
+  /* High-resolution painting (Wikimedia Commons); the small local file shows if it cannot load. */
+  --hero-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Chinese%2C_Ming_dynasty_-_Avalokitesvara_-_1992.119_-_Cleveland_Museum_of_Art.tif/lossy-page1-1920px-Chinese%2C_Ming_dynasty_-_Avalokitesvara_-_1992.119_-_Cleveland_Museum_of_Art.tif.jpg'), url('images/ritual-banner.jpg');
+  --hero-position: center 26%; }
+.wish-page { --paper: #ded9c6;
+  /* High-resolution painting (Wikimedia Commons); the small local file shows if it cannot load. */
+  --hero-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Liu_Jie_-_Leaping_Carp_-_1977.55_-_Cleveland_Museum_of_Art.tif/lossy-page1-1920px-Liu_Jie_-_Leaping_Carp_-_1977.55_-_Cleveland_Museum_of_Art.tif.jpg'), url('images/wish-banner.jpg');
+  --hero-position: center 35%; }
+.royalty-page { --paper: #b49a76;
+  /* High-resolution painting (Wikimedia Commons); the small local file shows if it cannot load. */
+  --hero-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/%E9%9B%8D%E6%AD%A3%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4.jpg/1920px-%E9%9B%8D%E6%AD%A3%E6%9C%9D%E6%9C%8D%E5%83%8F%E8%BD%B4.jpg'), url('images/royalty-banner.jpg');
+  --hero-position: center 32%; }
+.amulet-page { --paper: #a9ad99;
+  /* High-resolution painting (Wikimedia Commons); the small local file shows if it cannot load. */
+  --hero-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E6%98%8E_%E4%BD%9A%E5%90%8D_%E9%9B%B2%E9%BE%8D%E5%9C%96_%E8%BB%B8-Dragon_Amid_Clouds_and_Waves_MET_2007_438_d04_sf.jpg/1920px-%E6%98%8E_%E4%BD%9A%E5%90%8D_%E9%9B%B2%E9%BE%8D%E5%9C%96_%E8%BB%B8-Dragon_Amid_Clouds_and_Waves_MET_2007_438_d04_sf.jpg'), url('images/amulet-banner.jpg');
+  --hero-position: center 62%; }
+
+/* 02 — BASE & NAVIGATION */
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: #302f27;
+  font: 400 16px/1.6 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 1px solid #554e40; outline-offset: 4px; }
+h1, h2, p { margin: 0; }
+#page { position: relative; }
+#page::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23776e5c' filter='url(%23n)' opacity='.23' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.site-header {
+  position: absolute; z-index: 8; top: 0; left: 6vw; right: 6vw;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 26px 0 18px; border-bottom: 1px solid #302f2740;
+  font-size: 12px; letter-spacing: .13em;
+}
+.brand { font-weight: 500; letter-spacing: .23em; }
+nav { display: flex; gap: 32px; flex-wrap: wrap; }
+nav a[aria-current] { border-bottom: 1px solid currentColor; }
+nav a:hover { opacity: .65; }
+
+/* 03 — FULL-SCREEN HERO & SCROLL MOTION */
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 8vw 90px;
+}
+.section-hero {
+  isolation: isolate; overflow: hidden; background: var(--paper);
+  --image-opacity: .92; --image-blur: 0px; --image-shift: 0px;
+  --image-scale: 1.04; --title-shift: 0px; --title-opacity: 1; --cue-opacity: 1;
+}
+.hero-media {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  pointer-events: none; opacity: var(--image-opacity);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 22%, #000e 36%, #0008 57%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 22%, #000e 36%, #0008 57%, transparent 92%);
+}
+.hero-media-image {
+  position: absolute; inset: -5%;
+  background-image: var(--hero-image);
+  background-position: var(--hero-position, center 42%);
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: translate3d(0, var(--image-shift), 0) scale(var(--image-scale));
+  filter: blur(var(--image-blur));
+  will-change: transform, filter;
+}
+.hero-media::after {
+  content: ''; position: absolute; inset: 0; opacity: .2;
+  background: linear-gradient(to bottom, var(--paper), transparent 26%, transparent 42%, var(--paper));
+}
+.section-title {
+  font-size: clamp(64px, 12vw, 180px); line-height: 1.04;
+  font-weight: 300; letter-spacing: -.045em;
+  transform: translate3d(0, var(--title-shift), 0);
+  opacity: var(--title-opacity);
+  text-shadow: 0 0 32px var(--paper), 0 0 12px var(--paper);
+}
+.section-title span { display: inline-block; font-size: .25em; letter-spacing: .08em; margin-left: .5em; }
+.scroll-cue {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; font-size: 11px;
+  letter-spacing: .15em; text-transform: uppercase; opacity: var(--cue-opacity, 1);
+}
+.scroll-cue::after { content: '↓'; font-size: 20px; }
+
+/* 04 — HOME PAGE SLIDER */
+.home-hero { align-items: center; gap: 22px; }
+.home-title { font-weight: 300; font-size: clamp(34px, 5vw, 76px); text-align: center; line-height: 1.15; letter-spacing: .13em; }
+.home-title span { display: block; font: 400 clamp(50px, 7vw, 100px)/1.15 'Songti SC', 'Noto Serif CJK SC', serif; margin-bottom: 12px; }
+.slider { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: clamp(190px, 42vh, 480px); gap: 22px; overflow: hidden; }
+.slide { position: relative; flex: 0 0 23%; height: 76%; opacity: .66; background: #e5e2d9; padding: 0; border: 0; overflow: hidden; transition: flex-basis .45s, height .45s, opacity .45s; }
+.slide.active { flex-basis: 34%; height: 100%; opacity: 1; }
+.slide[hidden] { display: none; }
+.arrow { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); background: transparent; border: 0; font-size: 30px; padding: 8px; }
+.prev { left: 3%; } .next { right: 3%; }
+.dots { display: flex; gap: 5px; }
+.dots button { border: 0; background: transparent; padding: 4px 5px; font-size: 8px; opacity: .25; }
+.dots button.on { opacity: .9; }
+
+/* 04b — JADE TODAY CALL-OUT (homepage) */
+.jade-today {
+  position: relative; z-index: 2;
+  background: radial-gradient(120% 90% at 50% 0%, #3f5a49 0%, #26362c 55%, #1d2922 100%);
+  color: #ece8dc; padding: 96px 0 80px; overflow: hidden;
+}
+.today-head { max-width: 860px; margin: 0 auto 46px; padding: 0 8vw; text-align: center; }
+.today-kicker { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: #b9cbb4; margin-bottom: 18px; }
+.today-title { font-size: clamp(34px, 5vw, 68px); font-weight: 300; letter-spacing: .02em; line-height: 1.1; margin-bottom: 20px; }
+.today-intro { font-size: 16px; line-height: 1.8; color: #d5d6c8; }
+.today-slider { height: clamp(260px, 50vh, 520px); gap: 18px; }
+.today-slider .slide { flex-basis: 17%; height: 70%; opacity: .55; background: #33463a; }
+.today-slider .slide.far { flex-basis: 12%; height: 55%; opacity: .3; }
+.today-slider .slide.active { flex-basis: 30%; height: 100%; opacity: 1; }
+.today-slider .placeholder { color: #9fb29b; }
+.today-slider .arrow { color: #ece8dc; }
+.slide-caption {
+  position: absolute; z-index: 1; inset: auto 0 0; padding: 14px 16px;
+  text-align: left; font-size: 14px; letter-spacing: .04em; color: #f4f1e8;
+  background: linear-gradient(to top, #141c17d9, transparent); opacity: 0; transition: opacity .3s;
+}
+.slide-caption small { display: block; font-size: 11px; letter-spacing: .1em; opacity: .75; margin-top: 3px; }
+.slide.active .slide-caption { opacity: 1; }
+.jade-today .dots { justify-content: center; margin-top: 22px; }
+.jade-today .dots button { color: #ece8dc; }
+
+/* 05 — COLLECTION & ARTWORK GRID */
+.collection { position: relative; z-index: 2; background: var(--paper); padding: 80px 8vw 110px; max-width: 1800px; margin: auto; }
+.intro { max-width: 780px; margin-bottom: 65px; font-size: 17px; line-height: 1.8; }
+.intro h2 { font-size: 23px; font-weight: 400; margin-bottom: 12px; }
+.categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 100px; }
+.categories a { display: flex; justify-content: space-between; align-items: baseline; font-size: clamp(22px, 3vw, 45px); font-weight: 300; border-top: 1px solid #302f2760; padding: 24px 0 16px; }
+.categories small { font-size: 15px; }
+.collection-title { font-size: clamp(28px, 4vw, 55px); font-weight: 300; letter-spacing: .04em; margin-bottom: 40px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 38px); }
+.gallery.home { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tile { position: relative; aspect-ratio: 1; overflow: hidden; border: 0; padding: 0; background: #f7f5edb8; }
+.tile:hover { opacity: .8; }
+.tile::after { content: attr(data-title); position: absolute; inset: auto 0 0; padding: 12px; text-align: left; font-size: 13px; letter-spacing: .08em; background: #f6f3ebed; opacity: 0; transition: opacity .2s; }
+.tile:hover::after, .tile:focus-visible::after { opacity: 1; }
+.placeholder { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; letter-spacing: .13em; color: #81796b; }
+.slide img, .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* 06 — FLOATING ARTWORK DETAIL */
+dialog { border: 1px solid #c9c1b2; padding: 0; background: #eeeae0; color: inherit; width: min(980px, 90vw); max-height: 85svh; overflow: auto; }
+dialog::backdrop { background: #39372c65; backdrop-filter: blur(3px); }
+.detail { display: grid; grid-template-columns: 1.1fr 1fr; gap: 42px; padding: 48px; }
+.detail-image { position: relative; min-height: 360px; background: #e9e4d8; }
+.detail-image { overflow: hidden; }
+.detail-image img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%); transition: transform .25s ease-out; }
+.detail-image.zoomable { cursor: zoom-in; }
+.detail-image.zooming img { transform: scale(var(--zoom-scale, 2.5)); transition: transform .12s ease-out; }
+.zoom-hint { position: absolute; left: 10px; bottom: 8px; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #81796b; pointer-events: none; transition: opacity .2s; }
+.detail-image.zooming .zoom-hint { opacity: 0; }
+.detail-copy { align-self: center; line-height: 1.8; }
+.detail-copy h2 { font-weight: 300; font-size: 28px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #c7bfae; }
+.detail-copy p { font-size: 16px; white-space: pre-wrap; }
+.detail-link { display: inline-block; margin-top: 18px; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
+.detail-link:hover { opacity: .65; }
+.close { position: absolute; z-index: 1; right: 12px; top: 8px; border: 0; background: transparent; font-size: 24px; padding: 5px; }
+#page > footer { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 30px; padding: 40px 8vw 50px; border-top: 1px solid #817b6530; background: var(--foot, var(--paper)); font-size: 12px; letter-spacing: .04em; }
+#page > footer strong { font-size: 13px; font-weight: 500; }
+#page > footer a { display: block; }
+
+/* 07 — MOBILE & ACCESSIBILITY */
+@media (max-width: 600px) {
+  .site-header { padding-top: 18px; align-items: flex-start; gap: 12px; }
+  nav { gap: 10px; font-size: 10px; }
+  .hero { padding: 90px 6vw 75px; }
+  .section-title { font-size: clamp(52px, 15vw, 90px); }
+  .slider { height: 30vh; gap: 7px; }
+  .slide { flex-basis: 24%; } .slide.active { flex-basis: 40%; }
+  .jade-today { padding: 64px 0 56px; }
+  .today-slider { height: 36vh; gap: 7px; }
+  .today-slider .slide.far { display: none; }
+  .today-slider .slide { flex-basis: 24%; } .today-slider .slide.active { flex-basis: 48%; }
+  .collection { padding: 50px 6vw 70px; }
+  .gallery, .gallery.home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .categories { grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 55px; }
+  .categories a { font-size: 24px; }
+  .detail { grid-template-columns: 1fr; padding: 25px; }
+  .detail-image { min-height: 180px; }
+  #page > footer { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .hero-media-image { will-change: auto; }
+}
+
+/* 08 — LANGUAGE SWITCH (EN / 中) */
+.header-left { display: flex; align-items: center; gap: 22px; }
+.lang-switch { display: flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: .1em; }
+.lang-switch button { border: 0; background: transparent; padding: 2px 3px; opacity: .45; }
+.lang-switch button[aria-pressed="true"] { opacity: 1; border-bottom: 1px solid currentColor; }
+.lang-switch button:hover { opacity: .8; }
+.lang-switch span { opacity: .4; }
+.lang-zh .section-title span { letter-spacing: .04em; }
+.lang-zh .site-header nav { letter-spacing: .2em; }
+
+/* 09 — HOMEPAGE HERO SLIDER (display only, no detail window) */
+.hero-slider .slide.active { cursor: default; }
+.hero-slider .slide.active:hover { opacity: 1; }
+
+/* 10 — POEM OF THE VISIT (homepage, random on every load) */
+.poem { position: relative; z-index: 2; background: var(--paper); padding: 110px 8vw 120px; text-align: center; }
+.poem-kicker { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: #6d6656; margin-bottom: 34px; }
+.poem blockquote { margin: 0 auto; max-width: 900px; }
+.poem-lines { font: 400 clamp(26px, 3.6vw, 46px)/1.6 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif; letter-spacing: .12em; color: #2b2a22; }
+.poem-lines span { display: block; }
+.poem-translation { margin-top: 26px; font-size: 16px; font-style: italic; line-height: 1.8; color: #4a473b; }
+.poem-source { margin-top: 22px; font-size: 13px; letter-spacing: .1em; color: #6d6656; }
+.poem-source::before { content: '— '; }
+@media (max-width: 600px) {
+  .header-left { gap: 12px; }
+  .poem { padding: 70px 6vw 80px; }
+}

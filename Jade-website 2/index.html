@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jade 玉</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="supabase-config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="home-page">
+  <div id="page">
+    <header class="site-header">
+      <div class="header-left">
+        <div class="lang-switch" role="group" aria-label="Language 语言"><button type="button" data-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="zh" lang="zh">中</button></div>
+        <a class="brand" href="index.html">玉 / JADE</a>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page" data-zh="首页">Home</a>
+        <a href="ritual.html" data-zh="礼器">Ritual</a>
+        <a href="wish.html" data-zh="期许">Wish</a>
+        <a href="royalty.html" data-zh="权贵">Royalty</a>
+        <a href="amulet.html" data-zh="护身">Amulet</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero home-hero">
+        <h1 class="home-title"><span lang="zh">玉</span>Jade</h1>
+        <div class="slider hero-slider" aria-label="Featured artworks" data-no-detail>
+          <button class="arrow prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="arrow next" type="button" aria-label="Next slide">›</button>
+          <button class="slide" type="button" data-image="https://collectionapi.metmuseum.org/api/collection/v1/iiif/72376/154083/main-image" data-title="Ritual Object (Cong) 玉琮" aria-label="Ritual Object (Cong)">
+            <span class="placeholder">01</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Ritual Object (Cong)" data-zh="玉琮">Ritual Object (Cong)</span><small data-en="Neolithic, Liangzhu culture, ca. 2400 BCE" data-zh="新石器时代良渚文化，约公元前2400年">Neolithic, Liangzhu culture, ca. 2400 BCE</small></span>
+          </button>
+          <button class="slide" type="button" data-image="https://img.dpm.org.cn/Uploads/Picture/dc/19782%5B1024%5D.jpg" data-title="Jadeite Table Screen with Fu, Lu and Shou 翡翠福禄寿纹插屏" aria-label="Jadeite Table Screen with Fu, Lu and Shou">
+            <span class="placeholder">02</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Jadeite Table Screen with Fu, Lu and Shou" data-zh="翡翠福禄寿纹插屏">Jadeite Table Screen with Fu, Lu and Shou</span><small data-en="Qing dynasty" data-zh="清">Qing dynasty</small></span>
+          </button>
+          <button class="slide" type="button" data-image="https://collectionapi.metmuseum.org/api/collection/v1/iiif/44240/1317273/main-image" data-title="Seal Casket with Cover 玉制玺匣" aria-label="Seal Casket with Cover">
+            <span class="placeholder">03</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Seal Casket with Cover" data-zh="玉制玺匣">Seal Casket with Cover</span><small data-en="Qing dynasty, 18th–19th century" data-zh="清，18–19世纪">Qing dynasty, 18th–19th century</small></span>
+          </button>
+          <button class="slide" type="button" data-image="https://collectionapi.metmuseum.org/api/collection/v1/iiif/748361/2050186/main-image" data-title="Pendant in the Shape of a Coiling Dragon 蟠龙玉佩" aria-label="Pendant in the Shape of a Coiling Dragon">
+            <span class="placeholder">04</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Pendant in the Shape of a Coiling Dragon" data-zh="蟠龙玉佩">Pendant in the Shape of a Coiling Dragon</span><small data-en="Shang dynasty, 13th–12th century BCE" data-zh="商，公元前13–前12世纪">Shang dynasty, 13th–12th century BCE</small></span>
+          </button>
+          <button class="slide" type="button" data-image="https://collectionapi.metmuseum.org/api/collection/v1/iiif/42059/178050/main-image" data-title="Boulder with Daoist Paradise 碧玉山子" aria-label="Boulder with Daoist Paradise">
+            <span class="placeholder">05</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Boulder with Daoist Paradise" data-zh="碧玉山子">Boulder with Daoist Paradise</span><small data-en="Qing dynasty, 18th century" data-zh="清，18世纪">Qing dynasty, 18th century</small></span>
+          </button>
+        </div>
+        <div class="dots" aria-label="Choose a slide">
+          <button type="button" aria-label="Slide 1">●</button>
+          <button type="button" aria-label="Slide 2">●</button>
+          <button type="button" aria-label="Slide 3">●</button>
+          <button type="button" aria-label="Slide 4">●</button>
+          <button type="button" aria-label="Slide 5">●</button>
+        </div>
+        <a class="scroll-cue" href="#collection" data-zh="探索">Explore</a>
+      </section>
+      <section class="collection" id="collection">
+        <div class="intro">
+          <h2 data-zh="玉的世界">The world of Jade</h2>
+          <p><!-- Write your introduction here. --></p>
+        </div>
+        <div class="categories">
+          <a href="ritual.html" data-zh-html="礼器&lt;small lang=&quot;en&quot;&gt;Ritual&lt;/small&gt;">Ritual<small lang="zh">礼器</small></a>
+          <a href="wish.html" data-zh-html="期许&lt;small lang=&quot;en&quot;&gt;Wish&lt;/small&gt;">Wish<small lang="zh">期许</small></a>
+          <a href="royalty.html" data-zh-html="权贵&lt;small lang=&quot;en&quot;&gt;Royalty&lt;/small&gt;">Royalty<small lang="zh">权贵</small></a>
+          <a href="amulet.html" data-zh-html="护身&lt;small lang=&quot;en&quot;&gt;Amulet&lt;/small&gt;">Amulet<small lang="zh">护身</small></a>
+        </div>
+      </section>
+      <section class="jade-today" id="jade-today" aria-labelledby="jade-today-title">
+        <div class="today-head">
+          <p class="today-kicker">Jade Today · <span lang="zh">今日之玉</span></p>
+          <h2 class="today-title" id="jade-today-title" data-zh="古老的玉，新的形式">Ancient stone, new forms</h2>
+          <p class="today-intro" data-zh="今天的玉如何被重新诠释：把古老玉璧化作团结象征的奥运奖牌，作品已进入大英博物馆的当代玉雕大师，以及把玉与金属、宝石并置的艺术家。">How jade is adapted today: Olympic medals that turn the ancient bi disk into a sign of unity, living masters whose carvings now sit in the British Museum, and artists who set jade beside metal and gemstones.</p>
+        </div>
+        <div class="slider today-slider" aria-label="Jade Today: contemporary adaptations of jade">
+          <button class="arrow prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="arrow next" type="button" aria-label="Next slide">›</button>
+          <button class="slide" type="button" data-title="Beijing 2008 Olympic Medal 北京奥运会“金镶玉”奖牌" data-title-en="Beijing 2008 Olympic Medal 北京奥运会“金镶玉”奖牌" data-title-zh="北京奥运会“金镶玉”奖牌" data-image="https://olympic-museum-artefacts.zetcom.net/multimedia/5/multimedia-61135.large.jpg" data-link="https://olympic-museum-artefacts.zetcom.net/en/collection/item/140370" aria-label="View Beijing 2008 Olympic Medal">
+            <span class="placeholder">01</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Beijing 2008 Olympic Medal" data-zh="北京奥运会“金镶玉”奖牌">Beijing 2008 Olympic Medal</span><small data-en="2008" data-zh="2008">2008</small></span>
+            <span class="art-description" hidden>2008
+Silver and jade
+
+The first Olympic medals ever to use stone: each reverse is inlaid with a jade ring around the Games emblem, inspired by the ancient bi disk with dragon pattern. Gold medals used white jade, silver a slightly darker jade, bronze green jade.
+
+Collection: The Olympic Museum, Lausanne, 140370 · Design: Elena Votsi; China Central Academy of Fine Arts</span>
+            <span class="art-description-zh" hidden>2008
+银、玉
+
+奥运史上第一次在奖牌中使用玉石：背面镶嵌玉环，环绕北京奥运会徽，灵感来自古代龙纹玉璧。金牌用白玉，银牌用青白玉，铜牌用青玉。
+
+收藏：奥林匹克博物馆（洛桑），140370 · 设计：埃琳娜·沃茨、中央美术学院</span>
+          </button>
+          <button class="slide" type="button" data-title="Beijing 2022 &#x27;Tong Xin&#x27; Medal 北京冬奥会“同心”奖牌" data-title-en="Beijing 2022 &#x27;Tong Xin&#x27; Medal 北京冬奥会“同心”奖牌" data-title-zh="北京冬奥会“同心”奖牌" data-image="https://olympic-museum-artefacts.zetcom.net/multimedia/0/multimedia-110100.large.jpg" data-link="https://olympic-museum-artefacts.zetcom.net/en/collection/item/163374" aria-label="View Beijing 2022 &#x27;Tong Xin&#x27; Medal">
+            <span class="placeholder">02</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Beijing 2022 &#x27;Tong Xin&#x27; Medal" data-zh="北京冬奥会“同心”奖牌">Beijing 2022 &#x27;Tong Xin&#x27; Medal</span><small data-en="2022" data-zh="2022">2022</small></span>
+            <span class="art-description" hidden>2022
+Silver, gold
+
+Named &#x27;Tong Xin&#x27; — together as one — the medal&#x27;s five concentric rings come from ancient jade concentric-circle pendants. Where 2008 used jade as a material, 2022 uses jade as a form.
+
+Collection: The Olympic Museum, Lausanne, 163374 · Design: Hang Hai</span>
+            <span class="art-description-zh" hidden>2022
+银、金
+
+取名“同心”，五个同心圆环源自古代同心圆玉佩。2008年把玉作为材料，2022年则把玉作为形式。
+
+收藏：奥林匹克博物馆（洛桑），163374 · 设计：杭海</span>
+          </button>
+          <button class="slide" type="button" data-title="Archaistic Wine Cup (Jue) 仿古玉爵" data-title-en="Archaistic Wine Cup (Jue) 仿古玉爵" data-title-zh="仿古玉爵" data-image="https://media.britishmuseum.org/media/Repository/Documents/2021_2/23_15/09389183_90f4_4611_a05c_acd8010281a8/mid_RRC66.jpg" data-link="https://www.britishmuseum.org/collection/object/A_2017-3032-1" aria-label="View Archaistic Wine Cup (Jue)">
+            <span class="placeholder">03</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Archaistic Wine Cup (Jue)" data-zh="仿古玉爵">Archaistic Wine Cup (Jue)</span><small data-en="2015, by Ma Hongwei 马洪伟" data-zh="2015，马洪伟">2015, by Ma Hongwei 马洪伟</small></span>
+            <span class="art-description" hidden>2015, by Ma Hongwei 马洪伟
+Nephrite from the Eastern Kunlun, Qinghai
+
+A bronze-age wine vessel shape re-imagined in jade by a living Suzhou carver. Bought by the British Museum in 2017 as one of the first jades by 21st-century masters in its permanent display.
+
+Collection: British Museum, 2017,3032.1</span>
+            <span class="art-description-zh" hidden>2015，马洪伟
+青海东昆仑软玉
+
+当代苏州玉雕师以玉重塑青铜时代的酒器造型。2017年被大英博物馆购藏，是其永久陈列中首批21世纪大师玉器之一。
+
+收藏：大英博物馆，2017,3032.1</span>
+          </button>
+          <button class="slide" type="button" data-title="Incense Pot 玉香薰" data-title-en="Incense Pot 玉香薰" data-title-zh="玉香薰" data-image="https://media.britishmuseum.org/media/Repository/Documents/2017_11/2_10/adb0113d_7c24_4fae_a4d8_a81f00b3f5a7/mid_Yang_Guang_pot_2.jpg" data-link="https://www.britishmuseum.org/collection/object/A_2017-3033-1" aria-label="View Incense Pot">
+            <span class="placeholder">04</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Incense Pot" data-zh="玉香薰">Incense Pot</span><small data-en="2017, by Yang Guang 杨光" data-zh="2017，杨光">2017, by Yang Guang 杨光</small></span>
+            <span class="art-description" hidden>2017, by Yang Guang 杨光
+Jade from Lake Baikal, Russia
+
+A thick-walled, smooth incense pot with a screw top and a linked ring — made to be used and also held in the hand as a fondling piece. Made in Yangzhou.
+
+Collection: British Museum, 2017,3033.1</span>
+            <span class="art-description-zh" hidden>2017，杨光
+俄罗斯贝加尔湖玉料
+
+壁厚、表面光滑，旋盖，带活环——既可使用，也可握在手中把玩。扬州制作。
+
+收藏：大英博物馆，2017,3033.1</span>
+          </button>
+          <button class="slide" type="button" data-title="Bodhisattva and Lotus 菩萨与莲" data-title-en="Bodhisattva and Lotus 菩萨与莲" data-title-zh="菩萨与莲" data-image="https://media.britishmuseum.org/media/Repository/Documents/2021_2/8_13/dd043fed_49a0_411d_a808_acc900d99460/mid_rrc84.jpg" data-link="https://www.britishmuseum.org/collection/object/A_2017-3034-1" aria-label="View Bodhisattva and Lotus">
+            <span class="placeholder">05</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Bodhisattva and Lotus" data-zh="菩萨与莲">Bodhisattva and Lotus</span><small data-en="2015, by Yang Xi 杨曦" data-zh="2015，杨曦">2015, by Yang Xi 杨曦</small></span>
+            <span class="art-description" hidden>2015, by Yang Xi 杨曦
+Jade
+
+The face of a bodhisattva in profile beside a lotus, worked like a traditional paper-cut so the features appear only when you look closely. It won gold at the Zigang jade-carving competition in 2015.
+
+Collection: British Museum, 2017,3034.1</span>
+            <span class="art-description-zh" hidden>2015，杨曦
+玉
+
+左侧为菩萨侧脸，右侧为莲花，琢法如传统剪纸，细看才能辨出五官。2015年获“子冈杯”玉雕金奖。
+
+收藏：大英博物馆，2017,3034.1</span>
+          </button>
+          <button class="slide" type="button" data-title="Autumn in Suzhou 姑苏之秋" data-title-en="Autumn in Suzhou 姑苏之秋" data-title-zh="姑苏之秋" data-image="https://media.britishmuseum.org/media/Repository/Documents/2021_2/8_13/19fd8eb5_1313_4ef9_aab6_acc900db200a/mid_rrc87.jpg" data-link="https://www.britishmuseum.org/collection/object/A_2017-3035-1" aria-label="View Autumn in Suzhou">
+            <span class="placeholder">06</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Autumn in Suzhou" data-zh="姑苏之秋">Autumn in Suzhou</span><small data-en="2014, by Yang Xi 杨曦" data-zh="2014，杨曦">2014, by Yang Xi 杨曦</small></span>
+            <span class="art-description" hidden>2014, by Yang Xi 杨曦
+Hetian jade pebble, Xinjiang
+
+A jade landscape that puts today&#x27;s concrete houses next to old bridges and a boat in silhouette, with finely carved ginkgo leaves falling over them.
+
+Collection: British Museum, 2017,3035.1</span>
+            <span class="art-description-zh" hidden>2014，杨曦
+新疆和田籽料
+
+一座玉雕山水：现代水泥楼房与古桥、小船剪影并置，银杏叶细细飘落。
+
+收藏：大英博物馆，2017,3035.1</span>
+          </button>
+          <button class="slide" type="button" data-title="Eggshell Teapot 薄胎玉壶" data-title-en="Eggshell Teapot 薄胎玉壶" data-title-zh="薄胎玉壶" data-image="https://media.britishmuseum.org/media/Repository/Documents/2021_2/23_15/b767637d_97ba_4f02_a15c_acd80104e716/mid_RRC88.jpg" data-link="https://www.britishmuseum.org/collection/object/A_2017-3036-1" aria-label="View Eggshell Teapot">
+            <span class="placeholder">07</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Eggshell Teapot" data-zh="薄胎玉壶">Eggshell Teapot</span><small data-en="2011, by Yu Ting 俞挺" data-zh="2011，俞挺">2011, by Yu Ting 俞挺</small></span>
+            <span class="art-description" hidden>2011, by Yu Ting 俞挺
+Jade
+
+Lotus and entwined branches in the Mughal manner, but with walls far thinner and more translucent than any Mughal jade — possible only with modern electric tools.
+
+Collection: British Museum, 2017,3036.1</span>
+            <span class="art-description-zh" hidden>2011，俞挺
+玉
+
+莫卧儿风格的莲花与缠枝纹，但壶壁比任何莫卧儿玉器都更薄、更透——只有借助现代电动工具才能做到。
+
+收藏：大英博物馆，2017,3036.1</span>
+          </button>
+          <button class="slide" type="button" data-title="Land of Idyllic Beauty 桃源" data-title-en="Land of Idyllic Beauty 桃源" data-title-zh="桃源" data-image="https://media.britishmuseum.org/media/Repository/Documents/2021_2/8_13/f27470de_9b5e_4810_afef_acc900dbf9bb/mid_rrc89.jpg" data-link="https://www.britishmuseum.org/collection/object/A_2017-3037-1" aria-label="View Land of Idyllic Beauty">
+            <span class="placeholder">08</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Land of Idyllic Beauty" data-zh="桃源">Land of Idyllic Beauty</span><small data-en="2013, by Zhai Yiwei 翟倚卫" data-zh="2013，翟倚卫">2013, by Zhai Yiwei 翟倚卫</small></span>
+            <span class="art-description" hidden>2013, by Zhai Yiwei 翟倚卫
+Hetian jade
+
+A pendant in the shape of Kangxi-era plaques, engraved with two men in a bamboo grove. The poem on the back says paradise is not in dreams but here, with a kindred spirit — the &#x27;new Shanghai-style scholar plaque&#x27;.
+
+Collection: British Museum, 2017,3037.1</span>
+            <span class="art-description-zh" hidden>2013，翟倚卫
+和田玉
+
+玉牌仿康熙时期形制，正面刻竹林中二人，背面诗句说桃源不在梦中，与知己相伴即是。是“新海派文人玉牌”的代表。
+
+收藏：大英博物馆，2017,3037.1</span>
+          </button>
+          <button class="slide" type="button" data-title="STONE SET STONE 石嵌石" data-title-en="STONE SET STONE 石嵌石" data-title-zh="石嵌石" data-image="https://ourculturemag.com/wp-content/uploads/2025/01/image003-1.jpg" data-link="https://ourculturemag.com/2025/01/21/xiaoyu-li-contemporary-art-in-jade-carving-a-canvas-for-cultural-hybridity/" aria-label="View STONE SET STONE">
+            <span class="placeholder">09</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="STONE SET STONE" data-zh="石嵌石">STONE SET STONE</span><small data-en="2024, by Xiaoyu Li" data-zh="2024，李晓雨">2024, by Xiaoyu Li</small></span>
+            <span class="art-description" hidden>2024, by Xiaoyu Li
+Jade, gemstone, silver
+
+Wearable art jewellery by a London-based artist that sets one stone into another, joining Chinese jade carving with Western gem-cutting and metal setting to suggest that different cultures share one core.
+
+Collection: Shown at London Craft Week 2024</span>
+            <span class="art-description-zh" hidden>2024，李晓雨
+玉、宝石、银
+
+伦敦艺术家的可佩戴艺术首饰，把一块石头镶进另一块，将中国玉雕与西方宝石切割、金属镶嵌结合，表达不同文化共享同一内核。
+
+收藏：2024年伦敦工艺周展出</span>
+          </button>
+          <button class="slide" type="button" data-title="Cranes under the Moon 月下鹤" data-title-en="Cranes under the Moon 月下鹤" data-title-zh="月下鹤" data-image="https://govt.chinadaily.com.cn/images/202403/25/66011526498ed2d78b1eb7e2.jpeg" data-link="https://govt.chinadaily.com.cn/s/202403/25/WS66011526498ed2d7b7eaa73b/contemporary-artists-jade-carvings-on-display-in-jiangsu.html" aria-label="View Cranes under the Moon">
+            <span class="placeholder">10</span>
+            <span class="slide-caption" aria-hidden="true"><span data-en="Cranes under the Moon" data-zh="月下鹤">Cranes under the Moon</span><small data-en="Contemporary, by Wu Zaofa 吴灶发" data-zh="当代，吴灶发">Contemporary, by Wu Zaofa 吴灶发</small></span>
+            <span class="art-description" hidden>Contemporary, by Wu Zaofa 吴灶发
+Jade
+
+A Shanghai-style carving by Wu Zaofa, whose work draws on the landscapes, plants and animals of his home town, Wuyuan in Jiangxi. It was among more than 60 of his jades shown at the Suzhou Museum in 2024.
+
+Collection: Exhibited at Suzhou Museum, 2024 (photo: Suzhou Museum)</span>
+            <span class="art-description-zh" hidden>当代，吴灶发
+玉
+
+海派玉雕艺人吴灶发的作品，取材于家乡江西婺源的山水与花鸟。2024年他有六十多件玉雕在苏州博物馆展出。
+
+收藏：苏州博物馆展出（2024） · 图片：苏州博物馆</span>
+          </button>
+        </div>
+        <div class="dots" aria-label="Choose a Jade Today slide">
+          <button type="button" aria-label="Jade Today slide 1">●</button>
+          <button type="button" aria-label="Jade Today slide 2">●</button>
+          <button type="button" aria-label="Jade Today slide 3">●</button>
+          <button type="button" aria-label="Jade Today slide 4">●</button>
+          <button type="button" aria-label="Jade Today slide 5">●</button>
+          <button type="button" aria-label="Jade Today slide 6">●</button>
+          <button type="button" aria-label="Jade Today slide 7">●</button>
+          <button type="button" aria-label="Jade Today slide 8">●</button>
+          <button type="button" aria-label="Jade Today slide 9">●</button>
+          <button type="button" aria-label="Jade Today slide 10">●</button>
+        </div>
+      </section>
+      <section class="poem" aria-label="A line of classical Chinese poetry about jade">
+        <p class="poem-kicker" data-zh="玉 · 诗">Jade in verse</p>
+        <blockquote>
+          <p class="poem-lines" id="poem-lines" lang="zh">一片冰心在玉壶</p>
+          <p class="poem-translation" id="poem-translation">A heart of ice in a jade vase.</p>
+          <p class="poem-source" id="poem-source">王昌龄《芙蓉楼送辛渐》</p>
+        </blockquote>
+      </section>
+    </main>
+    <footer>
+      <div><strong>玉 Jade</strong><br><span data-zh="独立收藏">An independent collection</span></div>
+      <div><strong data-zh="探索">Explore</strong><a href="index.html" data-zh="首页">Home</a><a href="ritual.html" data-zh="礼器">Ritual</a><a href="wish.html" data-zh="期许">Wish</a></div>
+      <div><strong data-zh="藏品">Collection</strong><a href="royalty.html" data-zh="权贵">Royalty</a><a href="amulet.html" data-zh="护身">Amulet</a><a href="index.html#jade-today">Jade Today</a></div>
+      <div><strong data-zh="关于">About</strong><br><span data-zh="独立数字展览">Independent digital exhibition</span><br>© Jade</div>
+    </footer>
+  </div>
+  <dialog id="modal" aria-labelledby="detail-title">
+    <button class="close" type="button" aria-label="Close artwork details" data-zh-label="关闭">×</button>
+    <div class="detail">
+      <div class="detail-image" id="detail-image"></div>
+      <div class="detail-copy">
+        <h2 id="detail-title"></h2>
+        <p id="detail-text"></p>
+        <a class="detail-link" id="detail-link" target="_blank" rel="noopener" hidden data-zh="在博物馆网站查看 ↗">View at the museum ↗</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
